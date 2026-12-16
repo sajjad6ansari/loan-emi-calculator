@@ -1,0 +1,383 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:host {
+  display: block;
+  color: #17241f;
+  font-family: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 48px 24px 24px;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgb(203 230 215 / 48%), transparent 34%),
+    radial-gradient(ellipse at 94% 80%, rgb(220 227 255 / 54%), transparent 36%),
+    #f5f7fb;
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.83fr) minmax(350px, 1.15fr);
+  max-width: 960px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #e8ece8;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(26 47 37 / 10%);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 38px 38px;
+  color: #f7fbf8;
+  background:
+    radial-gradient(circle at 100% 5%, rgb(115 159 131 / 26%), transparent 34%),
+    linear-gradient(150deg, #17382c, #10271f 76%);
+}
+
+.eyebrow,
+.result-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b7d5c3;
+}
+
+.eyebrow-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #88dba9;
+  box-shadow: 0 0 0 4px rgb(136 219 169 / 14%);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  margin-top: 40px;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(32px, 4vw, 43px);
+  font-weight: 700;
+  letter-spacing: -2.1px;
+  line-height: 1.11;
+}
+
+h1 span {
+  color: #8bd6a7;
+}
+
+.subtitle {
+  max-width: 260px;
+  margin-top: 17px;
+  color: #c2d1c8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.trust-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 40px;
+  color: #b2c5b9;
+  font-size: 11px;
+}
+
+.lock-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 7px;
+  color: #9ed5b0;
+  font-size: 16px;
+}
+
+.calculator-form {
+  padding: 38px 42px 25px;
+}
+
+.form-heading,
+.results-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.form-heading p {
+  margin-top: 5px;
+  color: #85918b;
+  font-size: 11px;
+}
+
+.step-badge {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #edf5ef;
+  color: #2a6844;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.step-badge span {
+  color: #92a99a;
+  font-weight: 500;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.calculator-form > .field {
+  margin-top: 27px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.field-label {
+  color: #435149;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.input-wrap {
+  display: flex;
+  height: 47px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid #e2e8e3;
+  border-radius: 9px;
+  background: #fbfcfb;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-wrap:focus-within {
+  border-color: #589c70;
+  box-shadow: 0 0 0 3px rgb(75 155 102 / 11%);
+}
+
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #17241f;
+  font: 600 14px "DM Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.input-wrap input::-webkit-inner-spin-button,
+.input-wrap input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.input-wrap input[type="number"] {
+  appearance: textfield;
+}
+
+.input-prefix,
+.input-suffix {
+  flex: 0 0 auto;
+  color: #839087;
+  font-size: 12px;
+}
+
+.field-hint {
+  min-height: 13px;
+  color: #9ba69f;
+  font-size: 9px;
+}
+
+.error-message {
+  min-height: 16px;
+  margin: 12px 0 4px;
+  color: #bb413e;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+button {
+  display: flex;
+  width: 100%;
+  height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #267247;
+  color: #fff;
+  cursor: pointer;
+  font: 600 12px "DM Sans", sans-serif;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: #1d603a;
+}
+
+button:focus-visible {
+  outline: 3px solid #9ed5b0;
+  outline-offset: 3px;
+}
+
+button span {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.results {
+  padding: 23px 42px 20px;
+  background: #f4f8f5;
+}
+
+.result-label {
+  color: #75867b;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+}
+
+.emi-value {
+  display: block;
+  margin-top: 7px;
+  color: #173c2b;
+  font-family: Manrope, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-icon {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid #dfe9e1;
+  border-radius: 10px;
+  color: #44805a;
+  font-size: 22px;
+}
+
+.result-breakdown {
+  display: grid;
+  gap: 11px;
+  margin-top: 19px;
+  padding-top: 14px;
+  border-top: 1px solid #e3ebe5;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #77857c;
+  font-size: 10px;
+}
+
+.breakdown-row output {
+  color: #33443a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.disclaimer {
+  margin-top: 16px;
+  color: #a0aaa3;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+footer {
+  max-width: 960px;
+  margin: 19px auto 0;
+  color: #a2aaa5;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 22px 14px;
+  }
+
+  .calculator {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    border-radius: 18px;
+  }
+
+  .intro {
+    padding: 28px 27px 24px;
+  }
+
+  h1 {
+    margin-top: 24px;
+    font-size: 34px;
+  }
+
+  .subtitle {
+    max-width: 290px;
+  }
+
+  .trust-note {
+    padding-top: 22px;
+  }
+
+  .calculator-form {
+    padding: 29px 25px 20px;
+  }
+
+  .results {
+    padding: 22px 25px 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .field-row .field + .field {
+    margin-top: 4px;
+  }
+}
