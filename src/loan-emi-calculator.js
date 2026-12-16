@@ -1,8 +1,8 @@
 import { calculateEmi } from "./emi.js";
 
-const currency = new Intl.NumberFormat("en-US", {
+const currency = new Intl.NumberFormat("en-IN", {
   style: "currency",
-  currency: "USD",
+  currency: "INR",
   maximumFractionDigits: 2,
 });
 
@@ -39,7 +39,7 @@ class LoanEmiCalculator extends HTMLElement {
             <label class="field" for="amount">
               <span class="field-label">Loan amount</span>
               <span class="input-wrap">
-                <span class="input-prefix" aria-hidden="true">$</span>
+                <span class="input-prefix" aria-hidden="true">₹</span>
                 <input id="amount" name="amount" type="number" inputmode="decimal"
                   min="1" max="1000000000000" step="any" value="250000" required
                   aria-describedby="amount-hint" />
@@ -82,18 +82,18 @@ class LoanEmiCalculator extends HTMLElement {
             <div class="results-heading">
               <div>
                 <p class="result-label" id="results-title">YOUR ESTIMATED MONTHLY EMI</p>
-                <output class="emi-value" id="monthly-emi" for="amount rate tenure">$0.00</output>
+                <output class="emi-value" id="monthly-emi" for="amount rate tenure">₹0.00</output>
               </div>
               <span class="calendar-icon" aria-hidden="true">◷</span>
             </div>
             <div class="result-breakdown">
               <div class="breakdown-row">
                 <span>Total interest</span>
-                <output id="total-interest" for="amount rate tenure">$0.00</output>
+                <output id="total-interest" for="amount rate tenure">₹0.00</output>
               </div>
               <div class="breakdown-row">
                 <span>Total amount payable</span>
-                <output id="total-payment" for="amount rate tenure">$0.00</output>
+                <output id="total-payment" for="amount rate tenure">₹0.00</output>
               </div>
             </div>
             <p class="disclaimer">Estimate only. Actual payments may vary based on lender fees and terms.</p>
