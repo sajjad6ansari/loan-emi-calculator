@@ -21,3 +21,6 @@ npm test
 
 Enter the loan amount, annual interest rate, and tenure in years. The calculator
 shows the estimated monthly EMI, total interest, and total amount payable.
+Amounts and results are displayed in US dollars. Supported values are a loan
+amount from $1 to $1 trillion, an annual rate from 0% to 100%, and a tenure up
+to 50 years.
